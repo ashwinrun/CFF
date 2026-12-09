@@ -16,6 +16,10 @@ from pymodm.errors import DoesNotExist
 import pymodm
 
 from chalicelib.util.jwt import get_claims
+from chalicelib.util.emailPermissions import (
+    email_permission_key,
+    verified_email_from_claims,
+)
 from chalicelib.models import User, Org
 from chalicelib.config import *
 import binascii
@@ -45,12 +49,24 @@ class CustomChalice(Chalice):
                 id = app.test_user_id
         return id
 
+    def get_current_user_email(self):
+        """Get current user's verified email, or None."""
+        try:
+            return self.current_request.context["authorizer"].get("email") or None
+        except (KeyError, AttributeError):
+            return None
+
     def get_user_permissions(self, id, model):
         """id = user id. model = model with cff_permissions in it."""
         cff_permissions = getattr(model, "cff_permissions", {})
         current_user_perms = {}
         if id is not "cm:cognitoUserPool:anonymousUser":
             current_user_perms.update(cff_permissions.get("cm:loggedInUser", {}))
+        email = self.get_current_user_email()
+        if email and id == self.get_current_user_id():
+            current_user_perms.update(
+                cff_permissions.get(email_permission_key(email), {})
+            )
         current_user_perms.update(cff_permissions.get(id, {}))
         return current_user_perms
 
@@ -114,6 +130,7 @@ def iamAuthorizer(auth_request):
     {'sub': 'f31c1cb8-681c-4d3e-9749-d7c074ffd7f6', 'email_verified': True, 'iss': 'https://cognito-idp.us-east-1.amazonaws.com/us-east-1_kcpcLxLzn', 'cognito:username': 'f31c1cb8-681c-4d3e-9749-d7c074ffd7f6', 'aud': '77mcm1k9ll2ge68806h5kncfus', 'event_id': '1dc969c8-861e-11e8-b29e-336c6c2ce302', 'token_use': 'id', 'custom:center': 'CCMT', 'auth_time': 1531432454, 'name': 'Ashwin Ramaswami', 'exp': 1532273519, 'iat': 1532269919, 'email': 'success@simulator.amazonses.com'}
     """
     claims = get_claims(auth_request.token)
+    email = verified_email_from_claims(claims) if claims else None
     if not claims and not app.test_user_id:
         claims = {
             "sub": "cm:cognitoUserPool:anonymousUser",
@@ -135,7 +152,9 @@ def iamAuthorizer(auth_request):
         #     user.save()
 
     return AuthResponse(
-        routes=["*"], principal_id="user", context={"id": claims["sub"]}
+        routes=["*"],
+        principal_id="user",
+        context={"id": claims["sub"], "email": email or ""},
     )
 
 

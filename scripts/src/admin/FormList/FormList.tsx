@@ -1,6 +1,7 @@
 import React from "react";
 import API from "@aws-amplify/api";
-import { isArray, find, debounce } from "lodash";
+import { find, debounce } from "lodash";
+import { hasPermission } from "../../common/permissions";
 import "./FormList.scss";
 import FormManage from "../FormManage/FormManage";
 import { connect } from "react-redux";
@@ -20,22 +21,6 @@ const mapDispatchToProps = (dispatch, ownProps) => ({
   createForm: e => dispatch(createForm(e)),
   editForm: (i, e) => dispatch(editForm(i, e))
 });
-
-export function hasPermission(cff_permissions, permissionNames, userId) {
-  if (!isArray(permissionNames)) {
-    permissionNames = [permissionNames];
-  }
-  permissionNames.push("owner");
-  if (cff_permissions && cff_permissions[userId]) {
-    for (let permissionName of permissionNames) {
-      if (cff_permissions[userId][permissionName] == true) {
-        return true;
-      }
-    }
-    return false;
-  }
-  return false;
-}
 
 const options = {
   shouldSort: true,
@@ -157,7 +142,7 @@ class FormList extends React.Component<IFormListProps, IFormListState> {
             allTags={allTags}
             onTagChange={tags => this.props.editForm(form._id.$oid, { tags })}
             hasPermission={perm =>
-              hasPermission(form.cff_permissions, perm, this.props.userId)
+              hasPermission(form.cff_permissions, perm, this.props)
             }
           />
         ))}
