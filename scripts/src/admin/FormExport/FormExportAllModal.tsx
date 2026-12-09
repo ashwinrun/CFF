@@ -49,7 +49,13 @@ export default class FormExportAllModal extends React.Component<
     const { includeResponses, loading, done, message } = this.state;
     const checkboxId = "ccmt-cff-export-all-responses";
     return (
-      <Modal open onClose={onClose} closeOnOverlayClick={!loading}>
+      <Modal
+        open
+        onClose={onClose}
+        closeOnOverlayClick={!loading}
+        closeOnEsc={!loading}
+        showCloseIcon={!loading}
+      >
         <div className="ccmt-cff-Wrapper-Bootstrap">
           <h5 className="card-title">Export all forms</h5>
           <p>
