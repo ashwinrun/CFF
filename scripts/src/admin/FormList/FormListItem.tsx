@@ -3,6 +3,7 @@ import { ContextMenu, MenuItem, ContextMenuTrigger } from "react-contextmenu";
 import FormPageMenu from "../FormPageMenu";
 import CreatableSelect from "react-select/creatable";
 import { isEqual } from "lodash";
+import FormExportModal from "../FormExport/FormExportModal";
 
 function hashCode(str) {
   // java String#hashCode
@@ -28,12 +29,14 @@ export default class extends React.Component<
     onTagChange: any;
     hasPermission: any;
   },
-  {}
+  { showExport: boolean }
 > {
-  shouldComponentUpdate(prevProps) {
-    // Only update when highlight state or tags are changed -- for efficiency.
+  state = { showExport: false };
+  shouldComponentUpdate(prevProps, prevState) {
+    // Only update when highlight state, tags or the export modal are changed -- for efficiency.
     return (
       this.props.highlighted !== prevProps.highlighted ||
+      this.state.showExport !== prevState.showExport ||
       !isEqual(this.props.form.tags, prevProps.form.tags)
     );
   }
@@ -50,6 +53,7 @@ export default class extends React.Component<
     } = this.props;
     const editingTags = highlighted && hasPermission("Forms_Edit");
     const tags = form.tags || [];
+    const showExport = () => this.setState({ showExport: true });
     return (
       <>
         <ContextMenuTrigger id={form._id.$oid}>
@@ -102,6 +106,19 @@ export default class extends React.Component<
                 />
               )}
             </div>
+            <div className="col-auto">
+              <button
+                className="btn btn-sm btn-outline-secondary"
+                title="Export form"
+                onClick={e => {
+                  e.stopPropagation();
+                  showExport();
+                }}
+              >
+                <span className="oi oi-data-transfer-download mr-1" />
+                Export
+              </button>
+            </div>
           </div>
         </ContextMenuTrigger>
         {highlighted && (
@@ -115,6 +132,7 @@ export default class extends React.Component<
               )}
               onDelete={e => delete_()}
               onDuplicate={e => createForm()}
+              onExport={showExport}
             />
           </div>
         )}
@@ -124,8 +142,16 @@ export default class extends React.Component<
             ItemComponent={props => <MenuItem>{props.children}</MenuItem>}
             onDelete={e => delete_()}
             onDuplicate={e => createForm()}
+            onExport={showExport}
           />
         </ContextMenu>
+        {this.state.showExport && (
+          <FormExportModal
+            form={form}
+            canExportResponses={hasPermission("Responses_View")}
+            onClose={() => this.setState({ showExport: false })}
+          />
+        )}
       </>
     );
   }
