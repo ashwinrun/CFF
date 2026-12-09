@@ -184,3 +184,17 @@ class FormPermissions(BaseTestCase):
 
     def tearDown(self):
         super(FormPermissions, self).tearDown()
+
+    def test_form_render_hides_other_emails(self):
+        key = "cm:email:first%2Elast@example%2Ecom"
+        self.share_with_email("first.last@example.com", {"Responses_Edit": True})
+        path = f"/forms/{self.formId}"
+        claims = {"sub": "some-other-user", "email_verified": True}
+        response = self.request_as(dict(claims, email="other@example.com"), path)
+        self.assertEqual(response["statusCode"], 200, response)
+        self.assertNotIn(key, json.loads(response["body"])["res"]["cff_permissions"])
+        response = self.request_as(dict(claims, email="first.last@example.com"), path)
+        self.assertEqual(
+            {"Responses_Edit": True},
+            json.loads(response["body"])["res"]["cff_permissions"][key],
+        )

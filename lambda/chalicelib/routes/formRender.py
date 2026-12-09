@@ -5,10 +5,16 @@ from chalice import NotFoundError
 from chalicelib.util.renameKey import renameKey, replaceKey
 from pydash.objects import get
 from chalicelib.util.patch import patch_predicate
+from chalicelib.util.emailPermissions import (
+    email_permission_key,
+    is_email_permission_key,
+)
 
 
 def form_render(formId):
     """Render single form."""
+    from ..main import app
+
     form = None
     try:
         form = Form.objects.only(
@@ -27,6 +33,14 @@ def form_render(formId):
             )
     except DoesNotExist:
         raise NotFoundError(f"Form ID not found: {formId}")
+    # This route is public, so don't expose other people's email addresses.
+    email = app.get_current_user_email()
+    own_key = email_permission_key(email) if email else None
+    form.cff_permissions = {
+        k: v
+        for k, v in (form.cff_permissions or {}).items()
+        if k == own_key or not is_email_permission_key(k)
+    }
     return {"res": serialize_model(form)}
 
 
