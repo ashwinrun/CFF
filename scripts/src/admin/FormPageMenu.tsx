@@ -5,6 +5,7 @@ function FormPageMenu({
   formId,
   onDuplicate = null,
   onDelete = null,
+  onExport = null,
   ItemComponent = props => <div>{props.children}</div>
 }) {
   function Item({ icon, to = null, text, onClick = null }) {
@@ -46,6 +47,13 @@ function FormPageMenu({
         text="Share"
         to={`/admin/${formId}/share/`}
       />
+      {onExport && (
+        <Item
+          onClick={() => onExport()}
+          icon="oi oi-data-transfer-download"
+          text="Export"
+        />
+      )}
       {onDuplicate && (
         <Item
           onClick={() => onDuplicate()}
