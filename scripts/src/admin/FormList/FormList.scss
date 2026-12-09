@@ -151,8 +151,13 @@
     .cff-form-list-count {
       display: none;
     }
+    .cff-form-list-toolbar {
+      flex-wrap: wrap;
+    }
     .cff-form-list-search {
-      margin-right: 12px;
+      flex: 1 1 100%;
+      max-width: none;
+      margin-bottom: 10px;
     }
     .cff-form-row-name {
       flex: 1 1 auto;
