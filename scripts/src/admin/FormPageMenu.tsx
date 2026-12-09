@@ -1,5 +1,5 @@
 import React from "react";
-import { Link } from "react-router-dom";
+import { NavLink } from "react-router-dom";
 
 function FormPageMenu({
   formId,
@@ -12,6 +12,7 @@ function FormPageMenu({
     if (onClick) {
       return (
         <a
+          href="#"
           onClick={e => {
             e.preventDefault();
             onClick();
@@ -25,20 +26,20 @@ function FormPageMenu({
       );
     }
     return (
-      <Link to={to}>
+      <NavLink to={to} activeClassName="active">
         <ItemComponent>
           <span className={icon} style={{ marginRight: 10 }} />
           {text}
         </ItemComponent>
-      </Link>
+      </NavLink>
     );
   }
   return (
-    <div>
+    <div className="cff-form-menu">
       <Item icon="oi oi-pencil" text="Edit" to={`/admin/${formId}/edit/`} />
-      <Item icon="oi oi-document" text="View" to={`/v2/forms/${formId}/`} />
+      <Item icon="oi oi-eye" text="View" to={`/v2/forms/${formId}/`} />
       <Item
-        icon="oi oi-document"
+        icon="oi oi-spreadsheet"
         text="Responses"
         to={`/admin/${formId}/responses/`}
       />

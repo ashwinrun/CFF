@@ -5,7 +5,7 @@ import ResponseTable from "./ResponseTable/ResponseTable";
 import FormShare from "./FormShare/FormShare";
 import Loading from "../common/Loading/Loading";
 import "./admin.scss";
-import { Route, Switch } from "react-router-dom";
+import { Link, Route, Switch } from "react-router-dom";
 import { connect } from "react-redux";
 
 import Login from "../common/Login/Login";
@@ -20,15 +20,11 @@ const STATUS_ACCESS_DENIED = 21;
 const STATUS_CENTER_LIST = 31;
 
 export const LoginBlurb = () => (
-  <div style={{ textAlign: "center" }}>
-    <img
-      style={{ maxHeight: 200, marginBottom: 20 }}
-      src={require("../img/logo.png")}
-    />
-    <h3 className="mb-4">
+  <div className="cff-login-blurb">
+    <img src={require("../img/logo.png")} />
+    <h3>
       Please log in to your <br />
       <strong>Chinmaya Mission Account</strong>
-      <br />
     </h3>
   </div>
 );
@@ -101,14 +97,26 @@ class FormAdminPage extends React.Component<
         <Route
           path="/admin/:formId"
           render={props => (
-            <FormPageMenu
-              formId={props.match.params.formId}
-              ItemComponent={props => (
-                <button className="btn btn-sm btn-outline-primary">
-                  {props.children}
-                </button>
+            <div className="cff-form-nav">
+              <Link to="/admin/" className="cff-form-nav-back">
+                <span className="oi oi-chevron-left" />
+                All forms
+              </Link>
+              {props.match.params.formId === "org" ? (
+                <span className="cff-form-nav-title">
+                  Organization permissions
+                </span>
+              ) : (
+                <FormPageMenu
+                  formId={props.match.params.formId}
+                  ItemComponent={props => (
+                    <span className="btn btn-sm btn-outline-primary">
+                      {props.children}
+                    </span>
+                  )}
+                />
               )}
-            />
+            </div>
           )}
         />
         <Route path="/admin/:formId" component={FormPages} />
@@ -194,7 +202,7 @@ function FormPages() {
 }
 function AccessDenied(props) {
   return (
-    <div>
+    <div className="cff-page">
       <h4>
         <b>Error</b>
       </h4>
@@ -217,12 +225,11 @@ const mapStateToProps = state => ({
 const mapDispatchToProps = (dispatch, ownProps) => ({});
 const FormAdminPageWrapper = (props: IFormAdminPageWrapperProps) => {
   return (
-    <div>
-      <div className="col-12 text-center">
+    <div className={"cff-admin" + (props.loggedIn ? "" : " cff-admin-auth")}>
+      <div className="cff-admin-header">
         {!props.loggedIn && <LoginBlurb />}
         <Login linkToHome />
       </div>
-      <hr />
       {props.loggedIn && <FormAdminPage />}
     </div>
   );
