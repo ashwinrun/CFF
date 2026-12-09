@@ -15,6 +15,7 @@ export interface IFormListState {
   highlightedForm: string;
   query: string;
   filteredItemIds: string[];
+  showExportAll: boolean;
 }
 
 export interface IFormListProps extends IAuthState, IAdminState {
