@@ -5,9 +5,29 @@
   position: absolute;
   top: 0;
   left: 0;
+  padding: 24px 16px;
 }
-.ccmt-cff-paper-outline {
-  box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+.ccmt-cff-Wrapper-Bootstrap .ccmt-cff-paper-outline {
+  border: 1px solid #e3e6ea;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06), 0 8px 24px rgba(0, 0, 0, 0.06);
   background: white;
-  margin: 10px;
+  border-radius: 8px;
+  margin: 0 auto;
+  padding: 32px 40px;
+}
+@media (max-width: 575px) {
+  .ccmt-cff-paper-outline {
+    h1 {
+      font-size: 1.6rem;
+    }
+    h2 {
+      font-size: 1.3rem;
+    }
+  }
+  .ccmt-cff-page-form {
+    padding: 12px 8px;
+  }
+  .ccmt-cff-Wrapper-Bootstrap .ccmt-cff-paper-outline {
+    padding: 20px 16px;
+  }
 }

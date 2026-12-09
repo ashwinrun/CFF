@@ -181,7 +181,7 @@ class ArrayFieldTemplate extends React.Component<any, any> {
             this.props.uiSchema["ui:cff:showAddButton"] !== false && (
               <button
                 type="button"
-                className="btn btn-info col-12 mt-4 ccmt-cff-btn-array-add"
+                className="btn btn-outline-primary col-12 mt-4 ccmt-cff-btn-array-add"
                 onClick={this.props.onAddClick}
               >
                 <small>

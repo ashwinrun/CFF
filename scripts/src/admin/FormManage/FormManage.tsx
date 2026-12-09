@@ -30,18 +30,16 @@ class FormManage extends React.Component<
   render() {
     return (
       <Dropdown isOpen={this.state.dropdownOpen} toggle={() => this.toggle()}>
-        <DropdownToggle caret>Manage</DropdownToggle>
-        <DropdownMenu>
+        <DropdownToggle caret color="primary">
+          Manage
+        </DropdownToggle>
+        <DropdownMenu right>
           <DropdownItem onClick={() => this.props.createForm()}>
             Create form
           </DropdownItem>
-          <Link to={`/admin/org/org1/share/`} >
-          <DropdownItem>
-            
-              Manage org
-            
+          <DropdownItem tag={Link} to={`/admin/org/org1/share/`}>
+            Manage org
           </DropdownItem>
-          </Link>
           {/* <DropdownItem>Balavihar</DropdownItem>
           <DropdownItem>Camp Registration</DropdownItem>
           <DropdownItem>Walkathon</DropdownItem> */}

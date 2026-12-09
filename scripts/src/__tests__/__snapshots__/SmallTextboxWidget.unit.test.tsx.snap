@@ -54,7 +54,7 @@ exports[`renders small text box widget correctly 1`] = `
     </div>
     <div>
       <button
-        class="btn btn-info"
+        class="btn btn-primary"
         type="submit"
       >
         Submit

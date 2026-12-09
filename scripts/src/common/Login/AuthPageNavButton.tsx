@@ -21,7 +21,7 @@ function AuthPageNavButton(props: IAuthPageNavButtonProps) {
   if (props.currentPage != props.page) {
     return (
       <button
-        className="btn btn-dark ccmt-cff-btn-auth-alt mx-2"
+        className="btn btn-link ccmt-cff-btn-auth-alt"
         onClick={() => props.setAuthPage(props.page)}
       >
         {props.label}

@@ -19,8 +19,8 @@
         display: none;
     }
     span.required {
-        color: red;
-        margin-left: 5px;
+        color: #dc3545;
+        margin-left: 4px;
     }
     input, button {
         height: auto;
@@ -32,11 +32,19 @@
         text-transform: capitalize;
     }
     .control-label {
-        font-weight:bold; margin-top: 10px;
+        font-weight: 600;
+        margin-top: 8px;
+        margin-bottom: 6px;
     }
     legend {
-        font-size: 120%;
-        text-decoration: underline;
+        font-size: 1.15rem;
+        font-weight: 600;
+        margin-top: 16px;
+        padding-bottom: 6px;
+        border-bottom: 1px solid #e3e6ea;
+    }
+    .ccmt-cff-form-description {
+        color: #495057;
     }
     .error-detail::first-letter {
         text-transform: uppercase;
@@ -49,14 +57,7 @@
         //margin-top: 10px;
     }
     .field-object {
-        transition: transform .5s ease-in-out;
-        //border: 1px solid transparent;
         padding: 0 !important;
-    }
-    .field-object:hover {
-        transform: rotate3d(1,2,3);
-        // transform: scale(1.0001);
-        //border: 1px dotted grey;
     }
     .checkbox-inline {
         margin-right: 20px;
@@ -120,7 +121,8 @@
 
     }*/
     button[type=submit] {
-        margin-top: 15px;
+        margin-top: 24px;
+        padding: 8px 24px;
     }
 
     .field-array .array-item:first-child .array-item-remove {
@@ -131,7 +133,7 @@
         font-weight: bold;
     }
     .form-group {
-        margin-bottom: 10px;
+        margin-bottom: 14px;
     }
     .field-array-of-object > .array-item-list > .row {
         .form-group {

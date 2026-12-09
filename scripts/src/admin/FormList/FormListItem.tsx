@@ -1,4 +1,5 @@
 import React from "react";
+import { Link } from "react-router-dom";
 import { ContextMenu, MenuItem, ContextMenuTrigger } from "react-contextmenu";
 import FormPageMenu from "../FormPageMenu";
 import CreatableSelect from "react-select/creatable";
@@ -58,18 +59,14 @@ export default class extends React.Component<
       <>
         <ContextMenuTrigger id={form._id.$oid}>
           <div
-            className="row"
-            style={{
-              padding: 10,
-              whiteSpace: "nowrap",
-              borderBottom: "1px solid #aaa",
-              backgroundColor: highlighted ? "lightblue" : "white"
-            }}
+            className={
+              "cff-form-row" + (highlighted ? " cff-form-row-selected" : "")
+            }
             onClick={() => highlightForm()}
             key={form["_id"]["$oid"]}
             onContextMenu={() => highlightForm()}
           >
-            <div className="col-sm">{form["name"]}</div>
+            <div className="cff-form-row-name">{form["name"]}</div>
             <div className="col-sm d-none">
               Modified{" "}
               {new Date(form["date_modified"]["$date"]).toLocaleDateString()}
@@ -78,17 +75,10 @@ export default class extends React.Component<
               Created{" "}
               {new Date(form["date_created"]["$date"]).toLocaleDateString()}
             </div>
-            <div className="col-sm">
+            <div className="cff-form-row-tags">
               {!editingTags &&
                 tags.map(tag => (
-                  <span
-                    className="badge badge-secondary mx-1"
-                    style={
-                      {
-                        // backgroundColor: intToRGB(hashCode(tag))
-                      }
-                    }
-                  >
+                  <span className="cff-tag" key={tag}>
                     {tag}
                   </span>
                 ))}
@@ -106,14 +96,32 @@ export default class extends React.Component<
                 />
               )}
             </div>
-            <div className="col-auto">
+            <div
+              className="cff-form-row-actions"
+              onClick={e => e.stopPropagation()}
+            >
+              <Link
+                className="btn btn-sm btn-link d-none d-md-inline-block"
+                to={`/admin/${form._id.$oid}/edit/`}
+              >
+                Edit
+              </Link>
+              <Link
+                className="btn btn-sm btn-link d-none d-md-inline-block"
+                to={`/admin/${form._id.$oid}/responses/`}
+              >
+                Responses
+              </Link>
+              <Link
+                className="btn btn-sm btn-link d-none d-md-inline-block"
+                to={`/admin/${form._id.$oid}/share/`}
+              >
+                Share
+              </Link>
               <button
                 className="btn btn-sm btn-outline-secondary"
                 title="Export form"
-                onClick={e => {
-                  e.stopPropagation();
-                  showExport();
-                }}
+                onClick={() => showExport()}
               >
                 <span className="oi oi-data-transfer-download mr-1" />
                 Export
@@ -122,13 +130,13 @@ export default class extends React.Component<
           </div>
         </ContextMenuTrigger>
         {highlighted && (
-          <div className="d-block d-sm-none">
+          <div className="d-block d-sm-none cff-form-row-menu">
             <FormPageMenu
               formId={form._id.$oid}
               ItemComponent={props => (
-                <button className="btn btn-sm btn-outline-primary">
+                <span className="btn btn-sm btn-outline-primary">
                   {props.children}
-                </button>
+                </span>
               )}
               onDelete={e => delete_()}
               onDuplicate={e => createForm()}

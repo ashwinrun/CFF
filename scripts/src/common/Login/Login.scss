@@ -1,8 +1,46 @@
 .cff-login {
   .ccmt-cff-form-title {
     margin: auto;
+    font-size: 1.25rem;
+    text-align: center;
   }
   max-width: 400px;
   margin: auto;
-  text-align: center;
+  text-align: left;
+  .ccmt-cff-Page-FormPage .form-group {
+    padding-right: 0;
+  }
+  button[type="submit"] {
+    display: block;
+    width: 100%;
+    margin-top: 20px;
+  }
+  .cff-login-alt {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-top: 16px;
+    .btn {
+      margin: 0 4px;
+    }
+  }
+}
+
+.cff-userbar {
+  display: flex;
+  align-items: center;
+  .cff-userbar-logo {
+    display: flex;
+    margin-right: 16px;
+  }
+  .cff-userbar-user {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .cff-userbar-actions {
+    margin-left: 16px;
+  }
 }

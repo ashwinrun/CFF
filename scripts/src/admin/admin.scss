@@ -1,27 +1,222 @@
-.App.FormAdminPage {
+$cff-border: #e3e6ea;
+$cff-muted: #6c757d;
+$cff-primary: #007bff;
+
+.ccmt-cff-Wrapper-Bootstrap {
+  .cff-admin {
+    min-height: 100vh;
+    background: #f7f8fa;
+  }
+  .cff-admin-header {
+    background: #fff;
+    border-bottom: 1px solid $cff-border;
+    padding: 10px 24px;
+  }
+  .cff-admin-auth {
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    padding: 48px 16px;
+    .cff-admin-header {
+      width: 100%;
+      max-width: 440px;
+      border: 1px solid $cff-border;
+      border-radius: 8px;
+      padding: 32px;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+    }
+  }
+  .cff-login-blurb {
+    text-align: center;
+    img {
+      max-height: 120px;
+      margin-bottom: 16px;
+    }
+    h3 {
+      font-size: 1.25rem;
+      line-height: 1.4;
+      margin-bottom: 24px;
+    }
+  }
+  .cff-admin-footer {
+    padding: 24px 0 8px;
+    text-align: center;
+    font-size: 0.875rem;
+    a {
+      color: $cff-muted;
+    }
+  }
+
+  .cff-form-nav {
+    display: flex;
+    align-items: stretch;
+    flex-wrap: wrap;
+    background: #fff;
+    border-bottom: 1px solid $cff-border;
+    padding: 0 24px;
+    a {
+      text-decoration: none;
+    }
+    .cff-form-nav-back {
+      display: flex;
+      align-items: center;
+      color: $cff-muted;
+      padding: 12px 20px 12px 0;
+      margin-right: 8px;
+      border-right: 1px solid $cff-border;
+      .oi {
+        font-size: 0.7em;
+        margin-right: 8px;
+      }
+      &:hover {
+        color: #212529;
+      }
+    }
+    .cff-form-nav-title {
+      display: flex;
+      align-items: center;
+      padding: 12px;
+      font-weight: 600;
+    }
+    .cff-form-menu {
+      display: flex;
+      flex-wrap: wrap;
+    }
+    .cff-form-nav-item {
+      display: block;
+      padding: 12px;
+      color: #495057;
+      border-bottom: 2px solid transparent;
+      margin-bottom: -1px;
+      transition: color 0.15s, border-color 0.15s;
+      .oi {
+        font-size: 0.85em;
+        margin-right: 8px !important;
+      }
+    }
+    a:hover .cff-form-nav-item {
+      color: $cff-primary;
+    }
+    a.active .cff-form-nav-item {
+      color: $cff-primary;
+      border-bottom-color: $cff-primary;
+      font-weight: 600;
+    }
+  }
+
+  .App.FormAdminPage {
     .Modal-overlay-0-1-1 {
-        z-index: 10000!important;
-        /* for wordpress admin */
+      z-index: 10000 !important;
+      /* for wordpress admin */
     }
-    .ReactTable .rt-thead {
+    .ReactTable {
+      background: #fff;
+      border-color: $cff-border;
+      border-radius: 8px;
+      .rt-thead {
         text-transform: capitalize;
+      }
+      .rt-thead.-header {
+        box-shadow: none;
+        border-bottom: 1px solid $cff-border;
+        font-weight: 600;
+      }
+      .rt-th,
+      .rt-td {
+        padding: 8px 10px;
+      }
     }
-    position: relative;
-    min-height: 100%;
-    $footerHeight: 40px;
-    margin-bottom: $footerHeight; /* Margin bottom by footer height */
-    .ccmt-cff-admin-footer {
-        position: fixed;
-        bottom: 0;
-        width: 100%;
-        height: $footerHeight; /* Set the fixed height of the footer here */
-        line-height: $footerHeight; /* Vertically center the text there */
-        background-color: #f5f5f5;
+  }
+
+  .cff-share {
+    .ccmt-cff-share-list {
+      margin-bottom: 0;
+      th {
+        border-top: 0;
+        font-size: 0.8rem;
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+        color: $cff-muted;
+        font-weight: 600;
+      }
+      th,
+      td {
+        padding: 12px 16px;
+        vertical-align: middle;
+      }
+      td:last-child {
+        min-width: 280px;
+      }
     }
+    .cff-share-add {
+      display: flex;
+      padding: 16px;
+      border-top: 1px solid $cff-border;
+      .form-control {
+        flex: 1;
+        margin-right: 8px;
+      }
+    }
+    .cff-share-embed {
+      margin-top: 20px;
+    }
+    .cff-embed-code {
+      display: block;
+      margin-top: 8px;
+      padding: 12px 16px;
+      background: #fff;
+      border: 1px solid $cff-border;
+      border-radius: 8px;
+      word-break: break-all;
+    }
+  }
+
+  .cff-response-views {
+    margin-bottom: 16px;
+    .nav-link {
+      cursor: pointer;
+      padding: 6px 14px;
+      margin-right: 4px;
+      color: #495057;
+      &:hover {
+        background: #e9ecef;
+      }
+      &.active {
+        color: #fff;
+        background: $cff-primary;
+      }
+    }
+    & + div > .btn {
+      margin-bottom: 12px;
+    }
+  }
+
+  .cff-checkin {
+    max-width: 800px;
+    .card {
+      margin-top: 16px;
+      border-color: $cff-border;
+      border-radius: 8px;
+    }
+    .card-body > .btn {
+      margin-right: 8px;
+    }
+    .input-group-append label {
+      display: flex;
+      align-items: center;
+      margin: 0 0 0 16px;
+      white-space: nowrap;
+      input {
+        margin-right: 6px;
+      }
+    }
+  }
 }
+
 .cff-copy-box {
-    margin-top:10px;
-    font-size:20px;
-    border: 1px solid black;
-    padding: 5px;
+  margin-top: 10px;
+  font-size: 20px;
+  border: 1px solid #e3e6ea;
+  border-radius: 4px;
+  padding: 5px;
 }

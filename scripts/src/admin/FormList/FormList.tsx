@@ -100,59 +100,56 @@ class FormList extends React.Component<IFormListProps, IFormListState> {
         )
       : formList;
     return (
-      <div className="container-fluid">
-        <div className="row">
-          <div className="col-sm">
-            <div className="input-group">
-              <input
-                className="form-control py-2 border-right-0 border"
-                type="search"
-                placeholder="Search"
-                value={this.state.query}
-                onChange={e => this.search(e.target.value)}
-                list="ccmt-cff-form-search-datalist"
-              />
-              <datalist id="ccmt-cff-form-search-datalist">
-                {allTags.map(tag => (
-                  <option key={tag} value={tag} />
-                ))}
-              </datalist>
-              <span className="input-group-append">
-                <div className="input-group-text">
-                  <i className="oi oi-magnifying-glass"></i>
-                </div>
-              </span>
-            </div>
+      <div className="cff-page cff-form-list">
+        <div className="cff-page-header">
+          <h1 className="cff-page-title">Forms</h1>
+          <FormManage onError={this.props.onError} />
+        </div>
+        <div className="cff-form-list-toolbar">
+          <div className="cff-form-list-search">
+            <i className="oi oi-magnifying-glass"></i>
+            <input
+              className="form-control"
+              type="search"
+              placeholder="Search forms by name or tag"
+              value={this.state.query}
+              onChange={e => this.search(e.target.value)}
+              list="ccmt-cff-form-search-datalist"
+            />
+            <datalist id="ccmt-cff-form-search-datalist">
+              {allTags.map(tag => (
+                <option key={tag} value={tag} />
+              ))}
+            </datalist>
           </div>
-          <div className="col-sm d-none d-sm-block">&nbsp;</div>
-          <div className="col-sm d-none d-sm-block">&nbsp;</div>
-          <div className="col-sm">
-            <FormManage onError={this.props.onError} />
+          <div className="cff-form-list-count">
+            {filteredFormList.length}{" "}
+            {filteredFormList.length == 1 ? "form" : "forms"}
           </div>
         </div>
-        {filteredFormList && filteredFormList.length == 0 && "No forms found."}
-        {filteredFormList.map(form => (
-          <FormListItem
-            key={form._id.$oid}
-            form={form}
-            delete={e => this.delete(form._id.$oid)}
-            highlightForm={() => this.highlightForm(form, form._id.$oid)}
-            createForm={() => this.props.createForm(form._id.$oid)}
-            highlighted={this.state.highlightedForm === form._id.$oid}
-            allTags={allTags}
-            onTagChange={tags => this.props.editForm(form._id.$oid, { tags })}
-            hasPermission={perm =>
-              hasPermission(form.cff_permissions, perm, this.props)
-            }
-          />
-        ))}
-        <div className="footer">
-          <a
-            className="help"
-            href="http://docs.chinmayamission.com/cff/"
-            target="_blank"
-          >
-            Help
+        <div className="cff-form-list-items">
+          {filteredFormList.length == 0 && (
+            <div className="cff-empty-state">No forms found.</div>
+          )}
+          {filteredFormList.map(form => (
+            <FormListItem
+              key={form._id.$oid}
+              form={form}
+              delete={e => this.delete(form._id.$oid)}
+              highlightForm={() => this.highlightForm(form, form._id.$oid)}
+              createForm={() => this.props.createForm(form._id.$oid)}
+              highlighted={this.state.highlightedForm === form._id.$oid}
+              allTags={allTags}
+              onTagChange={tags => this.props.editForm(form._id.$oid, { tags })}
+              hasPermission={perm =>
+                hasPermission(form.cff_permissions, perm, this.props)
+              }
+            />
+          ))}
+        </div>
+        <div className="cff-admin-footer">
+          <a href="http://docs.chinmayamission.com/cff/" target="_blank">
+            Help &amp; documentation
           </a>
         </div>
       </div>
