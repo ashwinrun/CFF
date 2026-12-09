@@ -10,6 +10,7 @@ import { loadFormList, createForm, editForm } from "../../store/admin/actions";
 import Loading from "../../common/Loading/Loading";
 import FormListItem from "./FormListItem";
 import Fuse from "fuse.js";
+import FormExportAllModal from "../FormExport/FormExportAllModal";
 
 const mapStateToProps = state => ({
   ...state.auth,
@@ -40,7 +41,8 @@ class FormList extends React.Component<IFormListProps, IFormListState> {
     this.state = {
       highlightedForm: "",
       query: "",
-      filteredItemIds: []
+      filteredItemIds: [],
+      showExportAll: false
     };
   }
   componentDidMount() {
@@ -127,6 +129,14 @@ class FormList extends React.Component<IFormListProps, IFormListState> {
             {filteredFormList.length == 1 ? "form" : "forms"}
           </div>
           <FormManage onError={this.props.onError} />
+          <button
+            className="btn btn-outline-secondary ml-2"
+            disabled={filteredFormList.length === 0}
+            onClick={() => this.setState({ showExportAll: true })}
+          >
+            <span className="oi oi-data-transfer-download mr-1" />
+            Export all
+          </button>
         </div>
         <div className="cff-form-list-items">
           {filteredFormList.length == 0 && (
@@ -148,6 +158,13 @@ class FormList extends React.Component<IFormListProps, IFormListState> {
             />
           ))}
         </div>
+        {this.state.showExportAll && (
+          <FormExportAllModal
+            forms={filteredFormList}
+            filtered={!!this.state.query}
+            onClose={() => this.setState({ showExportAll: false })}
+          />
+        )}
         <div className="footer">
           <a
             className="help"

@@ -1,7 +1,8 @@
 import API from "@aws-amplify/api";
 import {
   exportFilename,
-  fetchFormExport
+  fetchFormExport,
+  fetchFormsExport
 } from "../../admin/FormExport/exportForm";
 
 const formListItem = {
@@ -43,4 +44,33 @@ it("includes responses when asked", async () => {
     );
   const result = await fetchFormExport(formListItem, true);
   expect(result.responses).toEqual([{ value: { x: 1 } }]);
+});
+
+it("exports all forms and records per-form failures", async () => {
+  const forms = [formListItem, { _id: { $oid: "def456" }, name: "Other" }];
+  jest.spyOn(API, "get").mockImplementation((api, path) => {
+    if (path === "forms/def456/responses") {
+      return Promise.reject("Unauthorized");
+    }
+    return Promise.resolve(
+      path.endsWith("/responses")
+        ? { res: [{ x: 1 }] }
+        : { res: { schema: {} } }
+    );
+  });
+  const progress = jest.fn();
+  const result = await fetchFormsExport(forms, true, progress);
+  expect(progress.mock.calls).toEqual([[1], [2]]);
+  expect(result.forms.map(e => e.form._id.$oid)).toEqual(["abc123", "def456"]);
+  expect(result.forms[0].responses).toEqual([{ x: 1 }]);
+  expect(result.forms[0].responsesError).toBeUndefined();
+  expect(result.forms[1].form.schema).toEqual({});
+  expect(result.forms[1].responses).toBeUndefined();
+  expect(result.forms[1].responsesError).toEqual("Unauthorized");
+});
+
+it("does not fetch responses for export all unless asked", async () => {
+  const get = jest.spyOn(API, "get").mockResolvedValue({ res: {} });
+  await fetchFormsExport([formListItem], false);
+  expect(get).toHaveBeenCalledTimes(1);
 });
