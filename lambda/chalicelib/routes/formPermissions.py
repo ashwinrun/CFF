@@ -1,7 +1,14 @@
 from chalicelib.models import Form, Org, serialize_model
 from bson.objectid import ObjectId
+from chalice import BadRequestError
+import re
 from pydash.arrays import union
 import boto3
+from chalicelib.util.emailPermissions import (
+    email_permission_key,
+    email_from_permission_key,
+    is_email_permission_key,
+)
 
 POSSIBLE_PERMISSIONS = {
     "Form": [
@@ -27,10 +34,17 @@ def list_all_users(userIds):
     from chalicelib.config import USER_POOL_ID
 
     user_lookup = {}
-    client = boto3.client("cognito-idp", region_name="us-east-1")
+    client = None
     for userIdFull in userIds:
-        if "cm:cognitoUserPool:" in userIdFull:
+        if is_email_permission_key(userIdFull):
+            user_lookup[userIdFull] = {
+                "name": "",
+                "email": email_from_permission_key(userIdFull),
+                "id": userIdFull,
+            }
+        elif "cm:cognitoUserPool:" in userIdFull:
             try:
+                client = client or boto3.client("cognito-idp", region_name="us-east-1")
                 _, userId = userIdFull.split("cm:cognitoUserPool:")
                 response = client.admin_get_user(
                     UserPoolId=USER_POOL_ID, Username=userId
@@ -57,21 +71,6 @@ def list_all_users(userIds):
                 "id": userIdFull,
             }
     return user_lookup
-
-
-def get_user_by_email(email):
-    from chalicelib.config import USER_POOL_ID
-
-    client = boto3.client("cognito-idp", region_name="us-east-1")
-    response = client.list_users(
-        UserPoolId=USER_POOL_ID,
-        AttributesToGet=["sub"],
-        Limit=1,
-        Filter='email ^= "{}"'.format(email),
-    )
-    if len(response["Users"]) == 0:
-        return None
-    return response["Users"][0]["Username"]
 
 
 def _model_get_permissions(model, model_name):
@@ -111,10 +110,11 @@ def _model_edit_permissions(model, model_name):
     if not userId:
         if not email:
             raise Exception("Either userId or email must be specified.")
-        userId = get_user_by_email(email.strip())
-        if not userId:
-            raise Exception("User not found for specified email.")
-        userId = "cm:cognitoUserPool:" + userId
+        email = email.strip()
+        if not re.match(r"^[^@\s]+@[^@\s]+$", email):
+            raise BadRequestError("Invalid email address.")
+        # Applies to whoever logs in with this verified email; no Cognito lookup.
+        userId = email_permission_key(email)
     if permissions == {} and userId in model.cff_permissions:
         del model.cff_permissions[userId]
     else:

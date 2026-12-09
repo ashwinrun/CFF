@@ -9,6 +9,7 @@ import Loading from "../common/Loading/Loading";
 import FormLoader from "../common/FormLoader";
 import { connect } from "react-redux";
 import { logout } from "../store/auth/actions";
+import { hasPermission } from "../common/permissions";
 import { Helmet } from "react-helmet";
 import htmlToText from "html-to-text";
 import Login from "../common/Login/Login";
@@ -357,11 +358,7 @@ class FormPage extends React.Component<IFormPageProps, IFormPageState> {
   }
   // Can the logged-in user currently do an "admin-edit"?
   canAdminEdit(cff_permissions) {
-    return (
-      get(cff_permissions[this.props.auth.userId] || {}, "Responses_Edit") ===
-        true ||
-      get(cff_permissions[this.props.auth.userId] || {}, "owner") === true
-    );
+    return hasPermission(cff_permissions, "Responses_Edit", this.props.auth);
   }
   renderForm() {
     const hideBar = this.props.pickFields

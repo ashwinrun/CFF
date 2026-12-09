@@ -113,44 +113,88 @@ class FormPermissions(BaseTestCase):
         self.assertTrue(len(body["res"]) > 0, "No forms returned!")
         self.assertTrue(COGNITO_IDENTITY_ID_NO_PERMISSIONS not in body["res"])
 
-    def create_user(self, userId, email):
-        client = boto3.client("cognito-idp", "us-east-1")
-        response = client.admin_create_user(UserPoolId=USER_POOL_ID, Username=email)
-        return response["User"]["Username"]
+    def share_with_email(self, email, permissions):
+        return self.lg.handle_request(
+            method="POST",
+            path=f"/forms/{self.formId}/permissions",
+            headers={"authorization": "auth", "Content-Type": "application/json"},
+            body=json.dumps({"email": email, "permissions": permissions}),
+        )
 
-    @unittest.skip("not working")
-    def test_edit_and_delete_permissions_with_email(self):
-        userId = self.create_user(COGNITO_IDENTITY_ID_NO_PERMISSIONS, "a@b.com")
-        """Edit Permissions."""
-        # Add two permissions.
-        body = {
-            "email": "a@b.com",
-            "permissions": {"Responses_Edit": True, "Responses_View": True},
-        }
-        response = self.lg.handle_request(
-            method="POST",
-            path=f"/forms/{self.formId}/permissions",
-            headers={"authorization": "auth", "Content-Type": "application/json"},
-            body=json.dumps(body),
+    def request_as(self, claims, path):
+        with mock.patch("chalicelib.main.get_claims", return_value=dict(claims)):
+            return self.lg.handle_request(
+                method="GET", path=path, headers={"authorization": "auth"}, body=""
+            )
+
+    @mock.patch("boto3.client")
+    def test_edit_and_delete_permissions_with_email(self, mock_boto_client):
+        """Sharing by email stores an email key and does not call Cognito."""
+        key = "cm:email:first%2Elast@example%2Ecom"
+        response = self.share_with_email(
+            " First.Last@Example.com ", {"Responses_View": True}
         )
         self.assertEqual(response["statusCode"], 200, response)
         body = json.loads(response["body"])
+        self.assertEqual({"Responses_View": True}, body["res"]["permissions"][key])
         self.assertEqual(
-            {"Responses_Edit": True, "Responses_View": True},
-            body["res"]["permissions"][userId],
+            {"name": "", "email": "first.last@example.com", "id": key},
+            body["res"]["userLookup"][key],
         )
+        mock_boto_client.assert_not_called()
+
         # Remove permissions.
-        body = {"email": "a@b.com", "permissions": {}}
-        response = self.lg.handle_request(
-            method="POST",
-            path=f"/forms/{self.formId}/permissions",
-            headers={"authorization": "auth", "Content-Type": "application/json"},
-            body=json.dumps(body),
-        )
+        response = self.share_with_email("first.last@example.com", {})
         self.assertEqual(response["statusCode"], 200, response)
         body = json.loads(response["body"])
-        self.assertTrue(len(body["res"]) > 0, "No forms returned!")
-        self.assertEqual({}, body["res"].get(userId, {}))
+        self.assertNotIn(key, body["res"]["permissions"])
+
+    def test_share_with_invalid_email(self):
+        response = self.share_with_email("not an email", {"Responses_View": True})
+        self.assertEqual(response["statusCode"], 400, response)
+
+    def test_email_permissions_apply_to_verified_email_only(self):
+        response = self.share_with_email(
+            "first.last@example.com", {"Forms_PermissionsView": True}
+        )
+        self.assertEqual(response["statusCode"], 200, response)
+        path = f"/forms/{self.formId}/permissions"
+        claims = {
+            "sub": "some-other-user",
+            "email": "First.Last@example.com",
+            "email_verified": True,
+        }
+
+        response = self.request_as(claims, path)
+        self.assertEqual(response["statusCode"], 200, response)
+        response = self.request_as(claims, "/forms")
+        self.assertEqual(response["statusCode"], 200, response)
+        forms = json.loads(response["body"])["res"]
+        self.assertEqual([self.formId], [form["_id"]["$oid"] for form in forms])
+
+        for denied in (
+            {**claims, "email_verified": False},
+            {**claims, "email": "someone.else@example.com"},
+            {"sub": "some-other-user"},
+        ):
+            response = self.request_as(denied, path)
+            self.assertEqual(response["statusCode"], 401, response)
+            response = self.request_as(denied, "/forms")
+            self.assertEqual([], json.loads(response["body"])["res"])
 
     def tearDown(self):
         super(FormPermissions, self).tearDown()
+
+    def test_form_render_hides_other_emails(self):
+        key = "cm:email:first%2Elast@example%2Ecom"
+        self.share_with_email("first.last@example.com", {"Responses_Edit": True})
+        path = f"/forms/{self.formId}"
+        claims = {"sub": "some-other-user", "email_verified": True}
+        response = self.request_as(dict(claims, email="other@example.com"), path)
+        self.assertEqual(response["statusCode"], 200, response)
+        self.assertNotIn(key, json.loads(response["body"])["res"]["cff_permissions"])
+        response = self.request_as(dict(claims, email="first.last@example.com"), path)
+        self.assertEqual(
+            {"Responses_Edit": True},
+            json.loads(response["body"])["res"]["cff_permissions"][key],
+        )

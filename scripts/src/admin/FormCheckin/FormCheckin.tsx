@@ -14,7 +14,7 @@ import { get } from "lodash";
 import { fetchRenderedForm } from "../../store/form/actions";
 import Headers from "../util/Headers";
 import InlineEdit from "react-edit-inline";
-import { hasPermission } from "../FormList/FormList";
+import { hasPermission } from "../../common/permissions";
 import ResponseDetail from "../ResponseTable/ResponseDetail";
 
 const raceRowStyle = {
@@ -44,7 +44,7 @@ class FormCheckin extends React.Component<
       isEditor: hasPermission(
         this.props.formState.renderedForm.cff_permissions,
         "Responses_Edit",
-        this.props.authState.userId
+        this.props.authState
       )
     });
   }

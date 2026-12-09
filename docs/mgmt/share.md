@@ -1,5 +1,7 @@
 In the "Share" tab, you can enter an email address to share it with someone and also assign them permissions.
 
+Permissions are attached to the email address itself, so you can share a form with someone before they have created an account. They take effect when that person logs in with an account whose email is that address and has been verified.
+
 ![form share](img/form share.png)
 
 ## List of permissions
