@@ -125,7 +125,7 @@ exports[`renders class edit form 1`] = `
             </div>
           </div>
           <button
-            class="btn btn-outline-primary col-12 mt-4 ccmt-cff-btn-array-add"
+            class="btn btn-info col-12 mt-4 ccmt-cff-btn-array-add"
             type="button"
           >
             <small>
@@ -140,7 +140,7 @@ exports[`renders class edit form 1`] = `
     </div>
     <div>
       <button
-        class="btn btn-primary"
+        class="btn btn-info"
         type="submit"
       >
         Submit

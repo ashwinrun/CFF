@@ -228,7 +228,7 @@ function CustomForm(props: ICustomFormProps) {
         )}
         {!props.children && (
           <div>
-            <button className="btn btn-primary" type="submit">
+            <button className="btn btn-info" type="submit">
               {props.uiSchema["ui:cff:submitButtonText"] || "Submit"}
             </button>
           </div>

@@ -5,29 +5,27 @@
   position: absolute;
   top: 0;
   left: 0;
-  padding: 24px 16px;
+  padding: 24px 12px;
 }
-.ccmt-cff-Wrapper-Bootstrap .ccmt-cff-paper-outline {
-  border: 1px solid #e3e6ea;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06), 0 8px 24px rgba(0, 0, 0, 0.06);
+.ccmt-cff-paper-outline {
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
   background: white;
-  border-radius: 8px;
   margin: 0 auto;
-  padding: 32px 40px;
+  padding-top: 16px;
+  padding-bottom: 16px;
 }
 @media (max-width: 575px) {
+  .ccmt-cff-page-form {
+    padding: 10px 8px;
+  }
   .ccmt-cff-paper-outline {
+    padding-top: 8px;
+    padding-bottom: 8px;
     h1 {
-      font-size: 1.6rem;
+      font-size: 1.75rem;
     }
     h2 {
-      font-size: 1.3rem;
+      font-size: 1.4rem;
     }
-  }
-  .ccmt-cff-page-form {
-    padding: 12px 8px;
-  }
-  .ccmt-cff-Wrapper-Bootstrap .ccmt-cff-paper-outline {
-    padding: 20px 16px;
   }
 }

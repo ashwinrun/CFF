@@ -101,7 +101,7 @@ class FormEdit extends React.Component<IFormEditProps, IFormEditState> {
             onChange={e => this.changeFormName(e.target.value)}
           />
           <button
-            className="btn btn-sm btn-primary"
+            className="btn btn-sm btn-outline-primary"
             onClick={e => this.saveForm()}
           >
             Save Form

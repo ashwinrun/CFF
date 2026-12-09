@@ -78,7 +78,7 @@ export default class extends React.Component<
             <div className="cff-form-row-tags">
               {!editingTags &&
                 tags.map(tag => (
-                  <span className="cff-tag" key={tag}>
+                  <span className="badge badge-secondary" key={tag}>
                     {tag}
                   </span>
                 ))}
@@ -100,30 +100,6 @@ export default class extends React.Component<
               className="cff-form-row-actions"
               onClick={e => e.stopPropagation()}
             >
-              {hasPermission("Forms_Edit") && (
-                <Link
-                  className="btn btn-sm btn-link d-none d-md-inline-block"
-                  to={`/admin/${form._id.$oid}/edit/`}
-                >
-                  Edit
-                </Link>
-              )}
-              {hasPermission("Responses_View") && (
-                <Link
-                  className="btn btn-sm btn-link d-none d-md-inline-block"
-                  to={`/admin/${form._id.$oid}/responses/`}
-                >
-                  Responses
-                </Link>
-              )}
-              {hasPermission("Forms_PermissionsView") && (
-                <Link
-                  className="btn btn-sm btn-link d-none d-md-inline-block"
-                  to={`/admin/${form._id.$oid}/share/`}
-                >
-                  Share
-                </Link>
-              )}
               <button
                 className="btn btn-sm btn-outline-secondary"
                 title="Export form"
@@ -136,7 +112,7 @@ export default class extends React.Component<
           </div>
         </ContextMenuTrigger>
         {highlighted && (
-          <div className="d-block d-sm-none cff-form-row-menu">
+          <div className="cff-form-row-menu">
             <FormPageMenu
               formId={form._id.$oid}
               ItemComponent={props => (

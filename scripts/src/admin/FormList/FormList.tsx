@@ -101,17 +101,12 @@ class FormList extends React.Component<IFormListProps, IFormListState> {
       : formList;
     return (
       <div className="cff-page cff-form-list">
-        <div className="cff-page-header">
-          <h1 className="cff-page-title">Forms</h1>
-          <FormManage onError={this.props.onError} />
-        </div>
         <div className="cff-form-list-toolbar">
-          <div className="cff-form-list-search">
-            <i className="oi oi-magnifying-glass"></i>
+          <div className="input-group cff-form-list-search">
             <input
-              className="form-control"
+              className="form-control border-right-0"
               type="search"
-              placeholder="Search forms by name or tag"
+              placeholder="Search"
               value={this.state.query}
               onChange={e => this.search(e.target.value)}
               list="ccmt-cff-form-search-datalist"
@@ -121,11 +116,17 @@ class FormList extends React.Component<IFormListProps, IFormListState> {
                 <option key={tag} value={tag} />
               ))}
             </datalist>
+            <span className="input-group-append">
+              <div className="input-group-text">
+                <i className="oi oi-magnifying-glass"></i>
+              </div>
+            </span>
           </div>
           <div className="cff-form-list-count">
             {filteredFormList.length}{" "}
             {filteredFormList.length == 1 ? "form" : "forms"}
           </div>
+          <FormManage onError={this.props.onError} />
         </div>
         <div className="cff-form-list-items">
           {filteredFormList.length == 0 && (
@@ -147,9 +148,13 @@ class FormList extends React.Component<IFormListProps, IFormListState> {
             />
           ))}
         </div>
-        <div className="cff-admin-footer">
-          <a href="http://docs.chinmayamission.com/cff/" target="_blank">
-            Help &amp; documentation
+        <div className="footer">
+          <a
+            className="help"
+            href="http://docs.chinmayamission.com/cff/"
+            target="_blank"
+          >
+            Help
           </a>
         </div>
       </div>

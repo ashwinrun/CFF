@@ -3,7 +3,7 @@
   overflow: auto;
   padding: 0px 15px;
   > .ccmt-cff-Page-FormPage {
-    border: 1px solid #e3e6ea;
+    border: 1px solid #aaa;
   }
 }
 .splitter-layout.ccmt-cff-editpage-splitter {
@@ -30,14 +30,14 @@
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    border-bottom-color: #e3e6ea;
+    border-bottom-color: #aaa;
   }
   .react-tabs__tab {
     padding: 8px 14px;
   }
   .react-tabs__tab--selected {
-    border-color: #e3e6ea;
-    font-weight: 600;
+    border-color: #aaa;
+    font-weight: bold;
   }
   li.react-tabs__tab:last-child {
     margin-left: auto;

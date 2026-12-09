@@ -37,8 +37,8 @@
 .react-contextmenu-item.react-contextmenu-item--active,
 .react-contextmenu-item.react-contextmenu-item--selected {
     color: #fff;
-    background-color: #007bff;
-    border-color: #007bff;
+    background-color: #20a0ff;
+    border-color: #20a0ff;
     text-decoration: none;
 }
 
@@ -74,103 +74,86 @@
 }
 
 .ccmt-cff-Wrapper-Bootstrap {
+  .cff-form-list {
+    padding-bottom: 60px; // room for the fixed Help bar
+  }
   .cff-form-list-toolbar {
     display: flex;
     align-items: center;
-    justify-content: space-between;
-    margin-bottom: 12px;
+    margin-bottom: 16px;
   }
   .cff-form-list-search {
-    position: relative;
     flex: 1;
     max-width: 360px;
-    .oi {
-      position: absolute;
-      left: 12px;
-      top: 50%;
-      transform: translateY(-50%);
-      color: #adb5bd;
-      font-size: 0.85em;
-    }
-    .form-control {
-      padding-left: 36px;
-    }
   }
   .cff-form-list-count {
+    flex: 1;
     color: #6c757d;
-    font-size: 0.875rem;
-    margin-left: 16px;
+    margin: 0 16px;
     white-space: nowrap;
   }
   .cff-form-list-items {
-    background: #fff;
-    border: 1px solid #e3e6ea;
-    border-radius: 8px;
+    border-top: 1px solid #aaa;
   }
   .cff-form-row {
     display: flex;
     align-items: center;
     min-height: 52px;
-    padding: 8px 16px;
-    border-bottom: 1px solid #eef0f2;
+    padding: 8px 12px;
+    border-bottom: 1px solid #aaa;
     cursor: pointer;
-    transition: background-color 0.12s;
     &:hover {
-      background: #f7f8fa;
+      background: #f5f5f5;
     }
     &.cff-form-row-selected {
-      background: #eaf3ff;
-      box-shadow: inset 3px 0 0 #007bff;
+      background: lightblue;
     }
   }
   .cff-form-row-name {
-    flex: 1 1 40%;
+    flex: 1 1 45%;
     min-width: 0;
-    font-weight: 500;
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
   }
   .cff-form-row-tags {
-    flex: 1 1 30%;
+    flex: 1 1 35%;
     min-width: 0;
     padding: 0 12px;
-  }
-  .cff-tag {
-    display: inline-block;
-    padding: 2px 10px;
-    margin: 2px 6px 2px 0;
-    font-size: 0.8rem;
-    color: #495057;
-    background: #e9ecef;
-    border-radius: 999px;
+    .badge {
+      margin-right: 6px;
+    }
   }
   .cff-form-row-actions {
-    display: flex;
-    align-items: center;
     flex-shrink: 0;
     cursor: default;
-    .btn-link {
-      padding-left: 8px;
-      padding-right: 8px;
-    }
-    .btn-outline-secondary {
-      margin-left: 8px;
-    }
   }
   .cff-form-row-menu {
-    padding: 8px 16px 12px;
-    background: #eaf3ff;
-    border-bottom: 1px solid #eef0f2;
+    padding: 6px 12px 10px;
+    background: lightblue;
+    border-bottom: 1px solid #aaa;
     .cff-form-menu {
       display: flex;
       flex-wrap: wrap;
     }
     .btn {
       margin: 4px 8px 4px 0;
+      background: #fff;
+      &:hover {
+        background: #007bff;
+      }
     }
   }
+  .cff-form-row-selected {
+    border-bottom-color: transparent;
+  }
   @media (max-width: 575px) {
+    .cff-form-list-count {
+      display: none;
+    }
+    .cff-form-list-search {
+      margin-right: 12px;
+    }
     .cff-form-row-name {
       flex: 1 1 auto;
     }
@@ -180,18 +163,30 @@
       white-space: nowrap;
       overflow: hidden;
     }
-    .cff-form-row-selected .cff-form-row-tags {
-      flex: 1 1 100%;
-      overflow: visible;
-    }
     .cff-form-row-selected {
       flex-wrap: wrap;
-    }
-    .cff-form-row-selected .cff-form-row-tags {
-      padding: 8px 0 0;
-    }
-    .cff-form-row-selected .cff-form-row-actions {
-      display: none;
+      .cff-form-row-tags {
+        flex: 1 1 100%;
+        order: 3;
+        overflow: visible;
+        padding: 8px 0 0;
+      }
     }
   }
+}
+
+.footer {
+  position: fixed;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  text-align: right;
+  background-color: #868e96;
+  padding: 5px 40px 5px;
+  z-index: 10;
+}
+
+.help {
+  text-decoration: none !important;
+  color: white !important;
 }

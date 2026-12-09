@@ -110,7 +110,9 @@ class FormAdminPage extends React.Component<
                 <FormPageMenu
                   formId={props.match.params.formId}
                   ItemComponent={props => (
-                    <span className="cff-form-nav-item">{props.children}</span>
+                    <span className="btn btn-sm btn-outline-primary">
+                      {props.children}
+                    </span>
                   )}
                 />
               )}

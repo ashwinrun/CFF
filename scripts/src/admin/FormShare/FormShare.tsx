@@ -136,7 +136,7 @@ class FormShare extends React.Component<IFormShareProps, IFormShareState> {
               onChange={e => this.setState({ newUserEmail: e.target.value })}
               className="form-control"
             />
-            <button type="submit" className="btn btn-primary">
+            <button type="submit" className="btn btn-outline-primary">
               Add user
             </button>
           </form>

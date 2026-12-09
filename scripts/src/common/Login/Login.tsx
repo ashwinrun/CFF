@@ -224,7 +224,7 @@ class Login extends React.Component<ILoginProps, {}> {
           </div>
           <div className="cff-userbar-actions">
             <button
-              className="btn btn-sm btn-outline-secondary"
+              className="btn btn-light"
               onClick={() => this.props.logout()}
             >
               Logout

@@ -19,8 +19,8 @@
         display: none;
     }
     span.required {
-        color: #dc3545;
-        margin-left: 4px;
+        color: red;
+        margin-left: 5px;
     }
     input, button {
         height: auto;
@@ -32,19 +32,11 @@
         text-transform: capitalize;
     }
     .control-label {
-        font-weight: 600;
-        margin-top: 8px;
-        margin-bottom: 6px;
+        font-weight:bold; margin-top: 10px;
     }
     legend {
-        font-size: 1.15rem;
-        font-weight: 600;
-        margin-top: 16px;
-        padding-bottom: 6px;
-        border-bottom: 1px solid #e3e6ea;
-    }
-    .ccmt-cff-form-description {
-        color: #495057;
+        font-size: 120%;
+        text-decoration: underline;
     }
     .error-detail::first-letter {
         text-transform: uppercase;
@@ -121,8 +113,9 @@
 
     }*/
     button[type=submit] {
-        margin-top: 24px;
-        padding: 8px 24px;
+        margin-top: 15px;
+        padding-left: 20px;
+        padding-right: 20px;
     }
 
     .field-array .array-item:first-child .array-item-remove {
