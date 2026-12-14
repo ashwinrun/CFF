@@ -50,7 +50,7 @@ function FormPageMenu({
       />
       {onExport && (
         <Item
-          onClick={() => onDelete()}
+          onClick={() => onExport()}
           icon="oi oi-data-transfer-download"
           text="Export"
         />
