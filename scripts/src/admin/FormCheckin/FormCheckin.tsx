@@ -166,7 +166,7 @@ class FormCheckin extends React.Component<
     );
 
     return (
-      <div>
+      <div className="cff-page cff-checkin">
         <form
           onSubmit={e => {
             e.preventDefault();

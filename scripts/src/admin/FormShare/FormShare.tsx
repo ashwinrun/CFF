@@ -23,10 +23,10 @@ const EmbedShortcode = ({ formId }) => {
           setShowCode(!showCode);
         }}
       >
-        Show embed code
+        {showCode ? "Hide embed code" : "Show embed code"}
       </a>
       {showCode && (
-        <code className="d-block mt-2">
+        <code className="cff-embed-code">
           &lt;iframe frameborder="0" style="width: 100%; height: 100vh" src="
           {`${window.location.protocol}//${window.location.host}/v2/forms/${formId}`}
           "&gt; &lt;/iframe&gt;
@@ -88,9 +88,16 @@ class FormShare extends React.Component<IFormShareProps, IFormShareState> {
 
   render() {
     return (
-      <div className="">
-        <div className="">
-          <table className="ccmt-cff-share-list table table-sm table-responsive-sm">
+      <div className="cff-page cff-share">
+        <h1 className="cff-page-title">
+          {this.props.org ? "Organization permissions" : "Share"}
+        </h1>
+        <p className="cff-page-subtitle">
+          Choose who can access this {this.props.org ? "organization" : "form"}{" "}
+          and what they are allowed to do.
+        </p>
+        <div className="cff-card">
+          <table className="ccmt-cff-share-list table table-responsive-sm">
             <thead>
               <tr>
                 <th>User Name</th>
@@ -113,45 +120,31 @@ class FormShare extends React.Component<IFormShareProps, IFormShareState> {
                   }}
                 />
               ))}
-              <tr>
-                <td colSpan={4}>
-                  <form
-                    style={{ display: "flex" }}
-                    onSubmit={e => {
-                      e.preventDefault();
-                      this.addUser();
-                    }}
-                  >
-                    <div style={{ flex: "3" }}>
-                      <input
-                        placeholder="Enter new user email"
-                        type="text"
-                        value={this.state.newUserEmail}
-                        onChange={e =>
-                          this.setState({ newUserEmail: e.target.value })
-                        }
-                        className="form-control form-control-sm"
-                      />
-                    </div>
-                    <div style={{ flex: "1" }}>
-                      <button
-                        type="submit"
-                        className="form-control form-control-sm"
-                      >
-                        Submit
-                      </button>
-                    </div>
-                  </form>
-                </td>
-              </tr>
             </tbody>
           </table>
+          <form
+            className="cff-share-add"
+            onSubmit={e => {
+              e.preventDefault();
+              this.addUser();
+            }}
+          >
+            <input
+              placeholder="Enter new user email"
+              type="text"
+              value={this.state.newUserEmail}
+              onChange={e => this.setState({ newUserEmail: e.target.value })}
+              className="form-control"
+            />
+            <button type="submit" className="btn btn-outline-primary">
+              Add user
+            </button>
+          </form>
         </div>
         {!this.props.org && (
-          <>
-            <hr className="my-3" />
+          <div className="cff-share-embed">
             <EmbedShortcode formId={this.props.match.params.formId} />
-          </>
+          </div>
         )}
       </div>
     );

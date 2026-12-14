@@ -1,3 +1,37 @@
+$cff-border: #ddd;
+$cff-muted: #6c757d;
+
 .ccmt-cff-Wrapper-Bootstrap {
-    font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+  font-family: "Gill Sans", "Gill Sans MT", Calibri, "Trebuchet MS", sans-serif;
+
+  .cff-page {
+    max-width: 1140px;
+    margin: 0 auto;
+    padding: 20px 24px;
+  }
+  .cff-page-wide {
+    max-width: none;
+  }
+  .cff-page-title {
+    font-size: 1.5rem;
+    margin: 0 0 4px;
+  }
+  .cff-page-subtitle {
+    color: $cff-muted;
+    margin: 0 0 16px;
+  }
+  .cff-card {
+    border: 1px solid $cff-border;
+    border-radius: 0.25rem;
+  }
+  .cff-empty-state {
+    padding: 40px 16px;
+    text-align: center;
+    color: $cff-muted;
+  }
+  @media (max-width: 575px) {
+    .cff-page {
+      padding: 12px;
+    }
+  }
 }

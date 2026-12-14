@@ -3,7 +3,7 @@
   overflow: auto;
   padding: 0px 15px;
   > .ccmt-cff-Page-FormPage {
-    border: 1px solid blue;
+    border: 1px solid #aaa;
   }
 }
 .splitter-layout.ccmt-cff-editpage-splitter {
@@ -21,5 +21,36 @@
   }
   .react-tabs__tab-panel {
     height: calc(100% - 45px);
+  }
+}
+.ccmt-cff-page-FormEdit {
+  background: #fff;
+  padding-top: 8px;
+  .react-tabs__tab-list {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    border-bottom-color: #aaa;
+  }
+  .react-tabs__tab {
+    padding: 8px 14px;
+  }
+  .react-tabs__tab--selected {
+    border-color: #aaa;
+    font-weight: bold;
+  }
+  li.react-tabs__tab:last-child {
+    margin-left: auto;
+    padding: 4px 0;
+    cursor: default;
+  }
+  .form-inline {
+    .form-control {
+      min-width: 240px;
+      margin-right: 8px;
+    }
+    a {
+      margin-left: 12px;
+    }
   }
 }

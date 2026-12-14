@@ -5,4 +5,36 @@
   max-width: 400px;
   margin: auto;
   text-align: center;
+  .ccmt-cff-Page-FormPage .form-group {
+    padding-right: 0;
+  }
+  button[type="submit"] {
+    min-width: 120px;
+    margin-top: 20px;
+  }
+  .cff-login-alt {
+    margin-top: 20px;
+    .btn {
+      margin-bottom: 8px;
+    }
+  }
+}
+
+.cff-userbar {
+  display: flex;
+  align-items: center;
+  .cff-userbar-logo {
+    display: flex;
+    margin-right: 16px;
+  }
+  .cff-userbar-user {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .cff-userbar-actions {
+    margin-left: 16px;
+  }
 }

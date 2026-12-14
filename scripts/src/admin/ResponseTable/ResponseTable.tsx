@@ -58,10 +58,16 @@ class ResponseTable extends React.Component<
       this.props.push(dataOptions.views[0].id);
     }
     const Nav = () => (
-      <ul className="nav nav-pills">
+      <ul className="nav nav-pills cff-response-views">
         {dataOptions.views.map(e => (
-          <li className="nav-item btn-outline-primary" key={e.id}>
-            <a className="nav-link" onClick={() => this.props.push(e.id)}>
+          <li className="nav-item" key={e.id}>
+            <a
+              className={
+                "nav-link" +
+                (e.id === this.props.tableViewName ? " active" : "")
+              }
+              onClick={() => this.props.push(e.id)}
+            >
               {e.displayName}
             </a>
           </li>
@@ -70,7 +76,7 @@ class ResponseTable extends React.Component<
     );
     if (!dataOptionView) {
       return (
-        <div>
+        <div className="cff-page cff-page-wide">
           <Nav />
           <div>No view selected. Please select a view to continue.</div>
         </div>
@@ -81,7 +87,7 @@ class ResponseTable extends React.Component<
         id: dataOptionView.groupEdit
       });
       return (
-        <div>
+        <div className="cff-page cff-page-wide">
           <Nav />
           <GroupEdit
             groupOption={groupOption}
@@ -92,7 +98,7 @@ class ResponseTable extends React.Component<
       );
     }
     return (
-      <div>
+      <div className="cff-page cff-page-wide">
         <Nav />
         {dataOptionView.type !== "stats" && (
           <ResponseTableView

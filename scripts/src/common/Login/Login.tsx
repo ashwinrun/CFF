@@ -177,7 +177,7 @@ class Login extends React.Component<ILoginProps, {}> {
               onSubmit={e => this.props.forgotPasswordSubmit(e.formData)}
             />
           )}
-          <div className="mt-4">
+          <div className="cff-login-alt">
             <AuthPageNavButton
               current={this.props.authPage}
               page="signIn"
@@ -201,25 +201,20 @@ class Login extends React.Component<ILoginProps, {}> {
         return null;
       }
       const Logo = () => (
-        <img
-          src={require("../../img/logo.png")}
-          style={{ height: 40, marginRight: 20 }}
-        />
+        <img src={require("../../img/logo.png")} style={{ height: 40 }} />
       );
       return (
-        <div className="text-left">
-          <a>
-            {" "}
-            {this.props.linkToHome ? (
-              <a href="/">
-                <Logo />
-              </a>
-            ) : (
+        <div className="cff-userbar">
+          {this.props.linkToHome ? (
+            <a href="/" className="cff-userbar-logo">
               <Logo />
-            )}
-          </a>
-          <div style={{ display: "inline-block", verticalAlign: "middle" }}>
-            {/* <strong>Chinmaya Forms Framework</strong><br /> */}
+            </a>
+          ) : (
+            <span className="cff-userbar-logo">
+              <Logo />
+            </span>
+          )}
+          <div className="cff-userbar-user">
             Welcome, {this.props.user.email}
           </div>
           <div className="d-none">
@@ -227,8 +222,11 @@ class Login extends React.Component<ILoginProps, {}> {
             <br />
             User ID: {this.props.userId}
           </div>
-          <div className="float-right">
-            <button className="btn" onClick={() => this.props.logout()}>
+          <div className="cff-userbar-actions">
+            <button
+              className="btn btn-light"
+              onClick={() => this.props.logout()}
+            >
               Logout
             </button>
           </div>

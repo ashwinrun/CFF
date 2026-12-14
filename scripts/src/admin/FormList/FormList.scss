@@ -2,9 +2,10 @@
     background-color: #fff;
     background-clip: padding-box;
     border: 1px solid rgba(0,0,0,.15);
-    border-radius: .25rem;
+    border-radius: 6px;
+    box-shadow: 0 6px 20px rgba(0,0,0,.12);
     color: #373a3c;
-    font-size: 16px;
+    font-size: 15px;
     margin: 2px 0 0;
     min-width: 160px;
     outline: none;
@@ -28,7 +29,7 @@
 	cursor: pointer;
     font-weight: 400;
     line-height: 1.5;
-    padding: 3px 20px;
+    padding: 6px 16px;
     text-align: inherit;
     white-space: nowrap;
  }
@@ -72,32 +73,125 @@
     right: 7px;
 }
 
-.example-multiple-targets::after {
-    content: attr(data-count);
-    display: block;
-}
-
-.box {
-    width: 200px;
-    height: 200px;
-    border: 1px solid black;
-    float: left;
+.ccmt-cff-Wrapper-Bootstrap {
+  .cff-form-list {
+    padding-bottom: 60px; // room for the fixed Help bar
+  }
+  .cff-form-list-toolbar {
+    display: flex;
+    align-items: center;
+    margin-bottom: 16px;
+  }
+  .cff-form-list-search {
+    flex: 1;
+    max-width: 360px;
+  }
+  .cff-form-list-count {
+    flex: 1;
+    color: #6c757d;
+    margin: 0 16px;
+    white-space: nowrap;
+  }
+  .cff-form-list-items {
+    border-top: 1px solid #aaa;
+  }
+  .cff-form-row {
+    display: flex;
+    align-items: center;
+    min-height: 52px;
+    padding: 8px 12px;
+    border-bottom: 1px solid #aaa;
+    cursor: pointer;
+    &:hover {
+      background: #f5f5f5;
+    }
+    &.cff-form-row-selected {
+      background: lightblue;
+    }
+  }
+  .cff-form-row-name {
+    flex: 1 1 45%;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .cff-form-row-tags {
+    flex: 1 1 35%;
+    min-width: 0;
+    padding: 0 12px;
+    .badge {
+      margin-right: 6px;
+    }
+  }
+  .cff-form-row-actions {
+    flex-shrink: 0;
+    cursor: default;
+  }
+  .cff-form-row-menu {
+    padding: 6px 12px 10px;
+    background: lightblue;
+    border-bottom: 1px solid #aaa;
+    .cff-form-menu {
+      display: flex;
+      flex-wrap: wrap;
+    }
+    .btn {
+      margin: 4px 8px 4px 0;
+      background: #fff;
+      &:hover {
+        background: #007bff;
+      }
+    }
+  }
+  .cff-form-row-selected {
+    border-bottom-color: transparent;
+  }
+  @media (max-width: 575px) {
+    .cff-form-list-count {
+      display: none;
+    }
+    .cff-form-list-toolbar {
+      flex-wrap: wrap;
+    }
+    .cff-form-list-search {
+      flex: 1 1 100%;
+      max-width: none;
+      margin-bottom: 10px;
+    }
+    .cff-form-row-name {
+      flex: 1 1 auto;
+    }
+    .cff-form-row-tags {
+      flex: 0 1 auto;
+      padding: 0 8px;
+      white-space: nowrap;
+      overflow: hidden;
+    }
+    .cff-form-row-selected {
+      flex-wrap: wrap;
+      .cff-form-row-tags {
+        flex: 1 1 100%;
+        order: 3;
+        overflow: visible;
+        padding: 8px 0 0;
+      }
+    }
+  }
 }
 
 .footer {
-   position: fixed;
-   left: 0;
-   bottom: 0;
-   width: 100%; 
-   text-decoration:none !important;
-   color: white !important; 
-   text-align: right;
-   background-color: #868e96;
-   padding:5px 40px 5px;
+  position: fixed;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  text-align: right;
+  background-color: #868e96;
+  padding: 5px 40px 5px;
+  z-index: 10;
 }
 
-.help{
-	text-decoration: none !important;
-	color:white !important;
-	}
-
+.help {
+  text-decoration: none !important;
+  color: white !important;
+}
