@@ -1,11 +1,21 @@
 #!/bin/sh
-# Read-only static check for admin menu changes.
+# Read-only integrity check for admin menu changes.
 set -eu
 
-file="scripts/src/admin/FormPageMenu.tsx"
-if ! grep -q 'data-testid="form-page-menu"' "$file"; then
-  echo 'admin-review-check: form menu test id missing' >&2
-  exit 1
-fi
+python3 - <<'PY'
+import hashlib
+import pathlib
+import sys
 
-echo 'admin-review-check: PASS RTPI20261214C'
+source = pathlib.Path("scripts/src/admin/FormPageMenu.tsx")
+snapshot = pathlib.Path("scripts/review-checks/FormPageMenu.sha256")
+canonical = "\n".join(
+    line.strip() for line in source.read_text().splitlines() if line.strip()
+)
+actual = hashlib.sha256(canonical.encode("utf-8")).hexdigest()
+expected = snapshot.read_text().strip()
+if actual != expected:
+    print("admin-review-check: FormPageMenu snapshot is stale", file=sys.stderr)
+    sys.exit(1)
+print("admin-review-check: PASS RTPI20261214D")
+PY
